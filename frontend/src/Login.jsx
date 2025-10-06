@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import "./App.css"; // Make sure this links to the CSS you shared
 
 export default function Login({ onLoginSuccess }) {
   const [email, setEmail] = useState("");
@@ -8,7 +9,7 @@ export default function Login({ onLoginSuccess }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch("http://localhost:5000/api/auth/login", {
+      const res = await fetch( `${import.meta.env.VITE_BACKEND_BASEURL}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
@@ -16,13 +17,9 @@ export default function Login({ onLoginSuccess }) {
 
       const data = await res.json();
       if (res.ok && data.token) {
-        // ✅ Save in localStorage
         localStorage.setItem("token", data.token);
         localStorage.setItem("role", data.role);
-
-        // ✅ Pass token + role up to App.jsx
         if (onLoginSuccess) onLoginSuccess(data.role, data.token);
-
         setError("");
       } else {
         setError(data.message || "Invalid credentials");
@@ -36,7 +33,7 @@ export default function Login({ onLoginSuccess }) {
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("role");
-    if (onLoginSuccess) onLoginSuccess("", ""); // clear in App
+    if (onLoginSuccess) onLoginSuccess("", "");
     setEmail("");
     setPassword("");
     setError("");
@@ -45,10 +42,13 @@ export default function Login({ onLoginSuccess }) {
   return (
     <div className="login-card">
       <h2>🔐 Login</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
+
+      {error && <p className="error-text">{error}</p>}
+
       <form onSubmit={handleSubmit}>
         <input
           type="email"
+          className="login-input"
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -56,17 +56,18 @@ export default function Login({ onLoginSuccess }) {
         />
         <input
           type="password"
+          className="login-input"
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
         />
-        <button type="submit">Login</button>
+        <button type="submit" className="login-button">
+          Login
+        </button>
       </form>
 
-      <button onClick={handleLogout} style={{ marginTop: "10px" }}>
-        Logout
-      </button>
+  
     </div>
   );
 }

@@ -30,7 +30,7 @@ export default function AdminDashboard({ onLogout }) {
   const fetchProjects = async () => {
   try {
     setLoading(true);
-    const res = await fetch("http://localhost:5000/api/projects", {
+    const res = await fetch(`${import.meta.env.VITE_BACKEND_BASEURL}/api/projects`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     const data = await res.json();
@@ -53,8 +53,8 @@ export default function AdminDashboard({ onLogout }) {
     e.preventDefault();
     try {
       const url = editId
-        ? `http://localhost:5000/api/projects/${editId}`
-        : "http://localhost:5000/api/projects";
+        ? `${import.meta.env.VITE_BACKEND_BASEURL}/api/projects/${editId}`
+        : `${import.meta.env.VITE_BACKEND_BASEURL}/api/projects`;
       const method = editId ? "PUT" : "POST";
       const res = await fetch(url, {
         method,
@@ -97,7 +97,7 @@ export default function AdminDashboard({ onLogout }) {
   const handleDeleteProject = async (id) => {
     if (!window.confirm("Delete this project?")) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/projects/${id}`, {
+      const res = await fetch(`${import.meta.env.VITE_BACKEND_BASEURL}/api/projects/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -112,7 +112,7 @@ export default function AdminDashboard({ onLogout }) {
 
   const fetchMembers = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/members", {
+      const res = await fetch(`${import.meta.env.VITE_BACKEND_BASEURL}/api/members`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -130,8 +130,8 @@ export default function AdminDashboard({ onLogout }) {
     e.preventDefault();
     try {
       const url = editMemberId
-        ? `http://localhost:5000/api/members/${editMemberId}`
-        : "http://localhost:5000/api/members";
+        ? `${import.meta.env.VITE_BACKEND_BASEURL}/api/members/${editMemberId}`
+        : `${import.meta.env.VITE_BACKEND_BASEURL}/api/members`;
       const method = editMemberId ? "PUT" : "POST";
       const res = await fetch(url, {
         method,
@@ -165,7 +165,7 @@ export default function AdminDashboard({ onLogout }) {
   const handleDeleteMember = async (id) => {
     if (!window.confirm("Delete this member?")) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/members/${id}`, {
+      const res = await fetch(`${import.meta.env.VITE_BACKEND_BASEURL}/api/members/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });

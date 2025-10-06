@@ -14,12 +14,14 @@ body {
 .login-card {
   background: #ffffff;
   width: 340px;
-     padding: 42px 74px;
+  padding: 42px 40px;
   border-radius: 16px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
   text-align: center;
   transition: transform 0.2s ease;
+  box-sizing: border-box;
 }
+
 .login-card:hover {
   transform: translateY(-4px);
 }
@@ -29,20 +31,33 @@ body {
   color: #333;
 }
 
-/* Inputs */
+/* ===== FIXED INPUTS ===== */
 .login-input {
   width: 100%;
-  padding: 12px 14px;
-  margin: 10px 0;
+  padding: 13px 15px;
+  margin-bottom: 14px;
   border: 1px solid #ccc;
   border-radius: 8px;
   font-size: 15px;
-  transition: border-color 0.2s;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #000;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
 }
+
+.login-input::placeholder {
+  color: #777;
+}
+
 .login-input:focus {
   outline: none;
   border-color: #4facfe;
-  box-shadow: 0 0 0 2px rgba(79, 172, 254, 0.2);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+}
+
+.login-input:hover:not(:focus) {
+  border-color: #aaa;
 }
 
 /* Button */
@@ -56,10 +71,12 @@ body {
   font-size: 16px;
   cursor: pointer;
   margin-top: 10px;
-  transition: background 0.3s ease;
+  transition: background 0.3s ease, transform 0.2s ease;
 }
+
 .login-button:hover {
   background: #00c6ff;
+  transform: translateY(-2px);
 }
 
 /* Error text */
@@ -67,4 +84,21 @@ body {
   color: #e74c3c;
   margin-top: 6px;
   font-size: 14px;
+}
+
+/* Light mode (optional) */
+@media (prefers-color-scheme: light) {
+  .login-card {
+    background: #fff;
+  }
+
+  .login-input {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.95);
+    color: #000;
+  }
+
+  .login-input::placeholder {
+    color: rgba(0, 0, 0, 0.45);
+  }
 }
