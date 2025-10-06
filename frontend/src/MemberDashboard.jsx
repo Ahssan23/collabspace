@@ -9,7 +9,7 @@ export default function MemberDashboard({ onLogout }) {
 
   const fetchProjects = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/projects", {
+      const res = await fetch(`${import.meta.env.REACT_APP_BACKEND_BASEURL}/api/projects`, {
         headers: { Authorization: `Bearer ${token}` },
         cache: "no-store",
       });
@@ -37,7 +37,7 @@ export default function MemberDashboard({ onLogout }) {
 
   const fetchMembers = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/members", {
+      const res = await fetch(`${import.meta.env.REACT_APP_BACKEND_BASEURL}/api/members`, {
         headers: { Authorization: `Bearer ${token}` },
         cache: "no-store",
       });
